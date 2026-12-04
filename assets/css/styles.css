@@ -2361,16 +2361,16 @@ a:hover .action-icon,a:focus-visible .action-icon {
   width:min(760px,calc(100% - 80px));
   transform:translateX(-50%);
 }
-/* Laptop and phone frames drawn around the 1440 × 900 and 420 × 912 captures. --u is 1% of the pair's width. */
+/* 14-inch MacBook Pro and iPhone Air frames drawn around the 1512 × 982 and 420 × 912 captures. --u is 1% of the pair's width. */
 @supports (width:1cqw) {
   .litter-captures {
     display:block;
     container-type:size;
   }
   .litter-captures .capture-button {
-    --u:min(1cqw,1.98cqh);
+    --u:min(1cqw,1.9cqh);
     --left:calc(50cqw - var(--u)*50);
-    --bottom:calc(50cqh - var(--u)*25.25);
+    --bottom:calc(50cqh - var(--u)*26.3);
     position:absolute;
     overflow:visible;
     background:#09090b;
@@ -2382,30 +2382,30 @@ a:hover .action-icon,a:focus-visible .action-icon {
   }
   .litter-captures .litter-desktop {
     left:calc(var(--left) + var(--u)*4);
-    bottom:calc(var(--bottom) + var(--u)*2.4);
+    bottom:calc(var(--bottom) + var(--u)*2.8);
     width:calc(var(--u)*74);
-    padding:calc(var(--u)*1.5) calc(var(--u)*.9) calc(var(--u)*.9);
-    border-radius:calc(var(--u)*1.5) calc(var(--u)*1.5) calc(var(--u)*.4) calc(var(--u)*.4);
-    box-shadow:0 0 0 max(1px,calc(var(--u)*.16)) #a9acb2;
+    padding:calc(var(--u)*.9) calc(var(--u)*.9) calc(var(--u)*1.3);
+    border-radius:calc(var(--u)*1.9) calc(var(--u)*1.9) calc(var(--u)*.5) calc(var(--u)*.5);
+    box-shadow:0 0 0 max(1px,calc(var(--u)*.2)) #a9acb2;
   }
   .litter-captures .litter-desktop img {
-    border-radius:calc(var(--u)*.25);
+    border-radius:calc(var(--u)*1) calc(var(--u)*1) calc(var(--u)*.15) calc(var(--u)*.15);
   }
   .litter-captures .litter-desktop::before {
-    top:calc(var(--u)*.55);
-    left:calc(50% - var(--u)*.2);
-    width:calc(var(--u)*.4);
-    height:calc(var(--u)*.4);
-    border-radius:50%;
-    background:#2c2e33;
+    top:calc(var(--u)*.85);
+    left:calc(50% - var(--u)*4.5);
+    width:calc(var(--u)*9);
+    height:calc(var(--u)*1.6);
+    border-radius:0 0 calc(var(--u)*.5) calc(var(--u)*.5);
+    background:radial-gradient(circle at 50% 45%,#30333a calc(var(--u)*.16),#09090b calc(var(--u)*.21));
   }
   .litter-captures .litter-desktop::after {
     top:100%;
     left:calc(var(--u)*-4);
     right:calc(var(--u)*-4);
-    height:calc(var(--u)*1.6);
-    border-radius:0 0 calc(var(--u)*1.3) calc(var(--u)*1.3);
-    background:linear-gradient(#8d9096,#8d9096) top/calc(var(--u)*11) calc(var(--u)*.5) no-repeat,linear-gradient(#d6d9de,#b6b9bf 55%,#888b91);
+    height:calc(var(--u)*2);
+    border-radius:calc(var(--u)*.2) calc(var(--u)*.2) calc(var(--u)*1.1) calc(var(--u)*1.1);
+    background:linear-gradient(#7f8288,#9a9da3) top/calc(var(--u)*10) calc(var(--u)*.6) no-repeat,linear-gradient(#e2e4e8,#c3c6cb 30%,#aeb1b7 70%,#84878d);
   }
   .litter-captures .litter-mobile {
     --edge:linear-gradient(#b4b7bd,#b4b7bd);
@@ -2486,7 +2486,7 @@ a:hover .action-icon,a:focus-visible .action-icon {
     max-width:70%;
   }
   .project-grid .litter-stage,.case-showcase .litter-stage {
-    height:calc(50vw + 74px);
+    height:calc(52.6vw + 70px);
   }
   .evidence-links {
     gap:14px;
