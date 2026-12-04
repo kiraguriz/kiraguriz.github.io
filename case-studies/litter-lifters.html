@@ -3,9 +3,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'">
     <title>Litter Lifters — Haitian Zhu</title>
-    <meta name="description" content="Case study for Litter Lifters, a CS 442 team web app for reporting beach litter: a Zod-validated report data layer on Dexie/IndexedDB, release scenarios, and a map-first responsive redesign.">
+    <meta name="description" content="Case study for Litter Lifters, a CS 442 team web app for reporting litter and organizing cleanups: a responsive map workspace from phone to desktop, a move from browser storage to a Node.js API on PostgreSQL, and three release scenarios.">
     <meta property="og:title" content="Litter Lifters — Haitian Zhu">
-    <meta property="og:description" content="CS 442 team web app: validated report data layer, shared React subscriptions, release scenarios, and a map-first redesign.">
+    <meta property="og:description" content="CS 442 team web app: a responsive map workspace, a move from browser storage to Node.js and PostgreSQL, and three release scenarios.">
     <meta property="og:image" content="https://kiraguriz.github.io/assets/images/litter-lifters-og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://kiraguriz.github.io/case-studies/litter-lifters.html">
@@ -25,15 +25,15 @@
 </div>
 <section class="case-intro" aria-labelledby="case-title">
 <div>
-<p class="eyebrow">Litter Lifters / Web · data layer · maps</p>
-<h1 id="case-title">One report.<br>Every view agrees.</h1>
+<p class="eyebrow">Litter Lifters / Web · responsive UI · maps</p>
+<h1 id="case-title">One map.<br>Every screen.</h1>
 </div>
 <div class="case-intro-copy">
-<p>A four-person CS 442 project that helps volunteers find beach litter, report it, and mark it cleaned. I built the report data layer, wrote both release scenarios, reviewed pull requests, and led the map-first redesign.</p>
+<p>A four-person CS 442 project that helps volunteers report litter and organize cleanups. I led the responsive UI/UX, moved the app from browser-only storage to a shared Node.js API on PostgreSQL, and led the scenarios for all three releases.</p>
 <dl>
 <div>
 <dt>Role</dt>
-<dd>Team of 4 · data layer, scenarios, UI redesign</dd>
+<dd>Team of 4 · responsive UI/UX, shared API, scenarios</dd>
 </div>
 <div>
 <dt>When</dt>
@@ -57,13 +57,13 @@
 <section class="case-section" id="overview" aria-labelledby="overview-title">
 <div>
 <p class="eyebrow">01 / THE PROBLEM</p>
-<h2 id="overview-title">A report touches the map, the form, and the details at once.</h2>
+<h2 id="overview-title">One workspace has to fit a phone, a tablet, and a desktop.</h2>
 </div>
 <div class="prose">
-<p class="large-prose">Release 1 had to load five fictional sample reports, refuse a report without a location or litter level, save valid ones in the browser, and mark a report cleaned, with both changes still there after a restart. Those rules cross every screen, so they needed one owner and one source of truth.</p>
+<p class="large-prose">The app is a map with a list of reports and cleanups beside it. That workspace has to hold up from a 320-pixel phone to a wide desktop, on folded screens, inside Safari’s safe areas, and with the on-screen keyboard open. And once people organize cleanups together, reports can no longer live in one browser.</p>
 <h3>What I owned</h3>
-<p>The report data layer (CS442-12): Zod validation, a Dexie/IndexedDB repository with seeded reports, and shared React subscriptions. I wrote the Release 1 and Release 2 scenarios with their acceptance criteria, reviewed teammates’ pull requests in a Jira-tracked Scrum process, and led the V5 map-first responsive redesign (CS442-39).</p>
-<p class="stack-line"><span class="mono">BUILT WITH</span>React 19 / TypeScript / Vite / Leaflet / Dexie / Zod / Vitest</p>
+<p>I led the responsive UI/UX: I wrote the team’s design guide and rebuilt the map workspace against it. I moved the app from browser-only storage to a shared Node.js API on PostgreSQL with accounts and role-based permissions, and added push-notification reminders for cleanups. I led the scenario and acceptance criteria for all three releases, opened 14 of the team’s 39 pull requests, and reviewed teammates’ pull requests in a Jira-tracked Scrum process.</p>
+<p class="stack-line"><span class="mono">BUILT WITH</span>React 19 / TypeScript / Tailwind CSS / Leaflet / Node.js / PostgreSQL</p>
 </div>
 </section>
 <section class="case-section" id="decisions" aria-labelledby="decisions-title">
@@ -76,38 +76,56 @@
 <div class="decision-list">
 <details class="decision" open>
 <summary><span class="mono">01</span>
+<h3>Keep the map first on every screen size.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>The map fills the screen and the list of reports and events adapts around it. Below 820 px it is a draggable bottom sheet; a portrait tablet gets a dock under the map; on desktop it is a 404 px side panel that collapses to an 82 px rail. I wrote the layout, motion, and accessibility rules into the team’s design guide first, then rebuilt the workspace against them.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>More layouts mean more states to check, so each one was inspected in a real browser at several widths.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">02</span>
+<h3>Plan for the screens that break layouts.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>On a folded screen the map and the active panel go in separate viewport segments, so nothing sits across the hinge. Safe-area insets keep controls inside Safari’s safe areas, a visual-viewport hook resizes the workspace when the on-screen keyboard opens, and short landscape screens get a compact side panel. The sheet handle is a real button, keyboard focus entering a filter or report row expands the sheet, and reduced-motion settings turn off transitions.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Folded layouts depend on the viewport segments a browser reports, and they have not been tested on a real folding device.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">03</span>
+<h3>Move reports out of the browser.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>Release 1 kept every report in the browser with Dexie/IndexedDB, so two people never saw each other’s reports. For shared cleanups I moved storage to a Node.js API on PostgreSQL, with SQL migrations, cookie sessions, and volunteer, organizer, and admin roles checked by the service. The screens already read through one repository interface, so an HTTP repository took the place of the local one. I also added the API service and Cloud SQL to the team’s Terraform.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>The app now depends on a running service. A change made on another device appears when the window regains focus or within 15 seconds, not instantly.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">04</span>
+<h3>Write the scenario before the code.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>Each of the three releases started from a scenario: a fictional volunteer’s walkthrough, acceptance checks, and a list of what is out of scope. Release 1 was local reporting, Release 2 shared cleanups with accounts, and Release 3 cleanup results and reminders. I led all three and wrote the API contract teammates built against.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Explicit boundaries mean saying no to features early, but they gave the team something concrete to test against.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">05</span>
+<h3>Remind people once, before the cleanup.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>Cleanup reminders are Web Push notifications for Chrome and Safari, delivered through a service worker. The organizer and each member with a registered device get one push per cleanup once it starts within 24 hours. The service also closes joining and leaving when a cleanup ends.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>A reminder only reaches a browser that has allowed notifications, and nothing is sent once the cleanup has started, so a device that stays offline until then gets none.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">06</span>
 <h3>Reject bad coordinates instead of guessing.</h3><span class="disclosure" aria-hidden="true"></span>
 </summary>
 <div class="decision-body">
 <p>A shared Zod schema checks latitude and longitude as finite numbers in range. Missing, blank, null, and string coordinates are rejected rather than coerced to zero, while a real zero stays valid. Each issue names its field, so the form can point at the exact problem.</p>
 <p class="tradeoff"><span class="mono">THE TRADEOFF</span>A stricter form needs clearer errors: a blank submit moves focus to an error summary instead of failing silently.</p>
-</div>
-</details>
-<details class="decision" >
-<summary><span class="mono">02</span>
-<h3>One repository, shared subscriptions.</h3><span class="disclosure" aria-hidden="true"></span>
-</summary>
-<div class="decision-body">
-<p>Screens read reports through one repository interface backed by Dexie/IndexedDB, and a shared subscription keeps the map, list, form, and details view in step. Mark as Cleaned shows success only after the write resolves, and keeps the previous status with a retry message if it fails.</p>
-<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Release 1 data lives in each browser, so two people do not see each other’s reports. The interface leaves room to swap in a shared service later.</p>
-</div>
-</details>
-<details class="decision" >
-<summary><span class="mono">03</span>
-<h3>Write the scenario before the code.</h3><span class="disclosure" aria-hidden="true"></span>
-</summary>
-<div class="decision-body">
-<p>Both release scenarios walk through a fictional volunteer and end in a pass or fail checklist. They also say what is out of scope: in Release 1, Mark as Cleaned changes a status and does not create a cleanup event. Release 2 adds accounts, photos, and cleanup events, and requires the service, not just the interface, to restrict who can create events.</p>
-<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Explicit boundaries mean saying no to features early, but they gave the team something concrete to test against.</p>
-</div>
-</details>
-<details class="decision" >
-<summary><span class="mono">04</span>
-<h3>Keep the map first on every screen size.</h3><span class="disclosure" aria-hidden="true"></span>
-</summary>
-<div class="decision-body">
-<p>The redesign lets the map fill the screen. On desktop, a report list and a details panel sit beside it; on phones, the list becomes a draggable bottom sheet. Markers are reachable by keyboard, focus moves into the details and back, and reduced-motion settings turn off transitions.</p>
-<p class="tradeoff"><span class="mono">THE TRADEOFF</span>More layouts mean more states to check, so each one was inspected in a real browser at several widths.</p>
 </div>
 </details>
 </div>
@@ -119,13 +137,13 @@
 </div><ol class="system-layers">
 <li><span class="mono">01</span>
 <h3>React + Leaflet</h3>
-<p>Map, report list, creation form, and details view</p>
+<p>Map workspace as a phone sheet, tablet dock, or desktop panel</p>
 </li><li><span class="mono">02</span>
-<h3>Report data layer</h3>
-<p>Zod validation, repository interface, and shared subscriptions</p>
+<h3>Node.js API</h3>
+<p>Cookie sessions, role-based permissions, and push reminders</p>
 </li><li><span class="mono">03</span>
-<h3>Dexie / IndexedDB</h3>
-<p>Browser storage with five fictional seed reports</p>
+<h3>PostgreSQL</h3>
+<p>Shared reports and cleanups, with checked-in SQL migrations</p>
 </li></ol>
 </section>
 <section class="case-section evidence-section" id="evidence" aria-labelledby="evidence-title">
@@ -135,17 +153,17 @@
 </h2>
 </div>
 <div class="prose">
-<p class="large-prose">Two captures from a local build show the desktop workspace with a report open and the phone layout with its bottom sheet.</p>
+<p class="large-prose">Two captures from a local build on October 12, 2026 show the desktop workspace with a report open and the phone layout with its bottom sheet.</p>
 <div class="evidence-links"><a class="capture-button evidence-thumb evidence-wide" data-image="../assets/images/litter-lifters-desktop.webp" data-caption="Desktop · Local build · October 12, 2026. Starter reports are fictional; basemap © OpenStreetMap contributors." aria-label="Enlarge: Desktop report workspace" href="../assets/images/litter-lifters-desktop.webp"><img src="../assets/images/litter-lifters-desktop.webp" alt="Desktop report workspace" width="1440" height="1000" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a><a class="capture-button evidence-thumb" data-image="../assets/images/litter-lifters-mobile.webp" data-caption="Phone, 320 px wide · Local build · October 12, 2026. Starter reports are fictional; basemap © OpenStreetMap contributors." aria-label="Enlarge: Phone report sheet" href="../assets/images/litter-lifters-mobile.webp"><img src="../assets/images/litter-lifters-mobile.webp" alt="Phone report sheet" width="320" height="850" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a>
 </div>
 <ul class="evidence-facts">
-<li><span class="mono">TESTS</span>198 Vitest tests in 18 files, plus zero-warning lint, type checks, and a production build, passing when the redesign was verified.</li>
+<li><span class="mono">TESTS</span>198 Vitest tests in 18 files, plus zero-warning lint, type checks, and a production build, passing when the redesign was verified in October 2026.</li>
 <li><span class="mono">BROWSER</span>Checked at 1440, 1200, 820, and 320 px wide and on a 320 × 560 short phone, including keyboard navigation and a report that survives a reload.</li>
-<li><span class="mono">PROCESS</span>Work tracked in Jira (CS442-12 data layer, CS442-39 redesign) and merged through reviewed pull requests.</li>
+<li><span class="mono">PROCESS</span>Work tracked in Jira (CS442-12 data layer, CS442-39 redesign, CS442-24 shared service) and merged through reviewed pull requests. I opened 14 of the team’s 39.</li>
 </ul>
 <aside class="evidence-note">
 <h3>Scope of this evidence</h3>
-<p>This is a course project in a private class repository, so there is no public link. The captures come from a local build using fictional sample data. Release 2 work by the rest of the team is not claimed here.</p>
+<p>This is a course project in a private class repository, so there is no public link. The captures come from a local build with fictional sample data, taken before reports moved to the shared service. Teammates built the web deployment, email reminders, cleanup results screens, and the Impact tab; none of that is claimed here.</p>
 </aside>
 </div>
 </section>

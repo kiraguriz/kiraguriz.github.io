@@ -3,9 +3,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'">
     <title>OnlyPlanes — Haitian Zhu</title>
-    <meta name="description" content="Case study for OnlyPlanes: a React Native flight tracker with viewport-scoped WebSocket updates, provider failover, and a Fastify backend.">
+    <meta name="description" content="Case study for OnlyPlanes: a flight tracker built in React Native with a Fastify backend, whose iOS client I am rebuilding natively in Swift 6 and UIKit.">
     <meta property="og:title" content="OnlyPlanes — Haitian Zhu">
-    <meta property="og:description" content="React Native flight tracker with viewport-scoped WebSocket updates, provider failover, and a Fastify backend.">
+    <meta property="og:description" content="Flight tracker built in React Native with a Fastify backend; the iOS client is being rebuilt natively in Swift 6 and UIKit.">
     <meta property="og:image" content="https://kiraguriz.github.io/assets/images/onlyplanes-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://kiraguriz.github.io/case-studies/onlyplanes.html">
@@ -29,11 +29,11 @@
 <h1 id="case-title">A closer look at<br>the sky above.</h1>
 </div>
 <div class="case-intro-copy">
-<p>A flight-tracking app that connects a map, aircraft details, and the systems behind live aviation data.</p>
+<p>A flight-tracking app that connects a map, aircraft details, and the systems behind live aviation data. It began in React Native, and I am now rebuilding the iOS client natively in Swift.</p>
 <dl>
 <div>
 <dt>Role</dt>
-<dd>Primary engineer · client, API, and shared contracts</dd>
+<dd>Creator and primary engineer · 760+ of 794 commits</dd>
 </div>
 <div>
 <dt>When</dt>
@@ -46,13 +46,13 @@
 </nav>
 <section class="case-showcase" aria-label="Project visual">
 <div class="project-stage sky-stage">
-<div class="stage-heading"><span class="mono">ONLYPLANES / iOS</span><span class="mono">ARCHIVE · JUL 2026</span>
+<div class="stage-heading"><span class="mono">ONLYPLANES / REACT NATIVE</span><span class="mono">ARCHIVE · JUL 2026</span>
 </div>
-<div class="capture-pair"><a class="capture-button " data-image="../assets/images/onlyplanes-tracker.webp" data-caption="iOS tracker · archived July 22, 2026. Historical interface capture, not live flight data." aria-label="Enlarge: OnlyPlanes map and aircraft clusters" href="../assets/images/onlyplanes-tracker.webp"><img src="../assets/images/onlyplanes-tracker.webp" alt="OnlyPlanes map and aircraft clusters" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a><a class="capture-button " data-image="../assets/images/onlyplanes-detail.webp" data-caption="iOS flight detail · archived July 22, 2026. Historical interface capture, not live flight data." aria-label="Enlarge: OnlyPlanes flight detail sheet" href="../assets/images/onlyplanes-detail.webp"><img src="../assets/images/onlyplanes-detail.webp" alt="OnlyPlanes flight detail sheet" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a>
+<div class="capture-pair"><a class="capture-button " data-image="../assets/images/onlyplanes-tracker.webp" data-caption="Tracker in the React Native app on iOS · archived July 22, 2026. Historical interface capture, not live flight data." aria-label="Enlarge: OnlyPlanes React Native app, map and aircraft clusters" href="../assets/images/onlyplanes-tracker.webp"><img src="../assets/images/onlyplanes-tracker.webp" alt="OnlyPlanes React Native app, map and aircraft clusters" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a><a class="capture-button " data-image="../assets/images/onlyplanes-detail.webp" data-caption="Flight detail in the React Native app on iOS · archived July 22, 2026. Historical interface capture, not live flight data." aria-label="Enlarge: OnlyPlanes React Native app, flight detail sheet" href="../assets/images/onlyplanes-detail.webp"><img src="../assets/images/onlyplanes-detail.webp" alt="OnlyPlanes React Native app, flight detail sheet" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a>
 </div>
-<p class="stage-note">Real interface captures. A map with context.</p>
+<p class="stage-note">Captures of the React Native app. A map with context.</p>
 </div>
-<p class="visual-caption">iOS captures · July 22, 2026 · Select an image to inspect it.</p>
+<p class="visual-caption">React Native · July 22, 2026 · Select an image to inspect it.</p>
 </section>
 <section class="case-section" id="overview" aria-labelledby="overview-title">
 <div>
@@ -62,8 +62,8 @@
 <div class="prose">
 <p class="large-prose">A map is only useful when its state is understandable. A plane spotter needs to find an aircraft, inspect its details, and know whether the information is still fresh. I treated loading, missing data, and refresh behavior as part of that same workflow.</p>
 <h3>What I owned</h3>
-<p>As primary engineer, I built the mobile app, the Fastify API, and the shared type package in one TypeScript monorepo that also serves an admin console. My focus was the handoff between changing aircraft data and a usable phone interface.</p>
-<p class="stack-line"><span class="mono">BUILT WITH</span>React Native / Expo / TypeScript / Fastify / SQLite</p>
+<p>As primary engineer, I built the React Native app for iOS and Android, the Fastify API, and the shared type package in one TypeScript monorepo that also serves an admin console. I am now rebuilding the iOS client natively in Swift 6 and UIKit: an eight-module Swift package compiled with complete strict-concurrency checking, against the same backend. My focus throughout is the handoff between changing aircraft data and a usable phone interface.</p>
+<p class="stack-line"><span class="mono">BUILT WITH</span>Swift 6 / UIKit / MapKit / React Native / TypeScript / Fastify</p>
 </div>
 </section>
 <section class="case-section" id="decisions" aria-labelledby="decisions-title">
@@ -76,24 +76,51 @@
 <div class="decision-list">
 <details class="decision" open>
 <summary><span class="mono">01</span>
-<h3>Send only the sky on screen.</h3><span class="disclosure" aria-hidden="true"></span>
+<h3>Keep one live stream per scene.</h3><span class="disclosure" aria-hidden="true"></span>
 </summary>
 <div class="decision-body">
-<p>The app subscribes to its current map viewport over a WebSocket, and the server pushes only aircraft inside those bounds. Between updates, the client projects each aircraft forward from its last report on a one-second tick, capped at 30 seconds.</p>
-<p class="tradeoff"><span class="mono">THE TRADEOFF</span>A projected position is an estimate. The cap keeps a stale report from drifting far from where the aircraft actually was.</p>
+<p>In the native client, a URLSession WebSocket feeds a Swift actor that owns the connection, the subscribed viewport, and the current set of aircraft. Each scene, one per app window, reads its own AsyncStream that keeps only the newest snapshot, so a slow consumer skips to the current state instead of working through a backlog. Panning the map resubscribes the viewport on the open socket, and a dropped connection reconnects with exponential backoff and jitter, capped at 30 seconds.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Latest-only delivery drops intermediate snapshots. That suits a map, which only needs where each aircraft is now.</p>
 </div>
 </details>
 <details class="decision" >
 <summary><span class="mono">02</span>
-<h3>Keep providers behind an API.</h3><span class="disclosure" aria-hidden="true"></span>
+<h3>Save the sighting first. Upload it once.</h3><span class="disclosure" aria-hidden="true"></span>
 </summary>
 <div class="decision-body">
-<p>The client talks to a Fastify service through shared TypeScript contracts, never to a flight-data provider directly. Identical viewport fetches are deduplicated while in flight, overlapping results keep the freshest report per aircraft, and a provider that hits its quota or cooldown fails over to the next.</p>
-<p class="tradeoff"><span class="mono">THE TRADEOFF</span>The client contract stays small. The cost is owning quota accounting, freshness, and backend operations.</p>
+<p>A sighting is written to an on-device outbox, and the upload works from that record. The outbox is a Swift actor over Core Data, with each record sealed with AES-GCM under a key held in the Keychain. An upload claims its record on a 60-second exclusive lease; if the app is killed mid-upload, the lease expires and the record is claimed again after restart. Every record carries a client mutation ID, so the server answers a retried upload with the original result instead of creating a duplicate.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Much more state than a fire-and-forget upload. Records are queued, in flight, committed, or failed; automatic sending stops after four attempts, and unsent records expire after seven days.</p>
 </div>
 </details>
 <details class="decision" >
 <summary><span class="mono">03</span>
+<h3>Use what the phone already provides.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>MapKit draws a selected flight’s route as a great-circle arc. A WidgetKit widget shows the home airport with the aircraft count from the app’s last observation, and a Live Activity keeps a spotting trip’s timer on the Lock Screen and in the Dynamic Island. Three App Intents open sighting capture, trip start, and home airspace from Shortcuts and Siri, and Vision reads tail numbers from photos on the device.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>Each surface has its own lifecycle and data budget. The widget never opens a network connection, so it shows the app’s last snapshot and its age, not live traffic.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">04</span>
+<h3>Send only the sky on screen.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>Each client subscribes to its current map viewport over a WebSocket, and the server pushes only aircraft inside those bounds. Between updates, the React Native client projects each aircraft forward from its last report on a one-second tick, capped at 30 seconds.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>A projected position is an estimate. The cap keeps a stale report from drifting far from where the aircraft actually was.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">05</span>
+<h3>Keep providers behind an API.</h3><span class="disclosure" aria-hidden="true"></span>
+</summary>
+<div class="decision-body">
+<p>Clients talk to a Fastify service, never to a flight-data provider directly; the React Native app and the server share TypeScript contracts. Identical viewport fetches are deduplicated while in flight, overlapping results keep the freshest report per aircraft, and a provider that hits its quota or cooldown fails over to the next.</p>
+<p class="tradeoff"><span class="mono">THE TRADEOFF</span>The client contract stays small. The cost is owning quota accounting, freshness, and backend operations.</p>
+</div>
+</details>
+<details class="decision" >
+<summary><span class="mono">06</span>
 <h3>Bound what a slow client can cost.</h3><span class="disclosure" aria-hidden="true"></span>
 </summary>
 <div class="decision-body">
@@ -102,7 +129,7 @@
 </div>
 </details>
 <details class="decision" >
-<summary><span class="mono">04</span>
+<summary><span class="mono">07</span>
 <h3>Hold agent-written code to the same gates.</h3><span class="disclosure" aria-hidden="true"></span>
 </summary>
 <div class="decision-body">
@@ -118,8 +145,8 @@
 <h2 id="system-title">One product. Connected layers.</h2>
 </div><ol class="system-layers">
 <li><span class="mono">01</span>
-<h3>Client</h3>
-<p>Viewport subscription, interpolated markers, and detail states</p>
+<h3>Clients</h3>
+<p>Native iOS rebuild in Swift 6 and UIKit, and the original React Native app</p>
 </li>
 <li><span class="mono">02</span>
 <h3>API</h3>
@@ -137,12 +164,16 @@
 </h2>
 </div>
 <div class="prose">
-<p class="large-prose">Two archived iOS captures are available to inspect. They show the tracker and flight-detail interface on July 22, 2026.</p>
-<div class="evidence-links"><a class="capture-button evidence-thumb" data-image="../assets/images/onlyplanes-tracker.webp" data-caption="iOS tracker · July 22, 2026. Historical capture." aria-label="Enlarge: Archived iOS tracker" href="../assets/images/onlyplanes-tracker.webp"><img src="../assets/images/onlyplanes-tracker.webp" alt="Archived iOS tracker" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a><a class="capture-button evidence-thumb" data-image="../assets/images/onlyplanes-detail.webp" data-caption="iOS flight details · July 22, 2026. Historical capture." aria-label="Enlarge: Archived iOS flight details" href="../assets/images/onlyplanes-detail.webp"><img src="../assets/images/onlyplanes-detail.webp" alt="Archived iOS flight details" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a>
+<p class="large-prose">Two archived captures show the React Native app on iOS: the tracker and flight-detail interface on July 22, 2026, before the native rebuild began.</p>
+<div class="evidence-links"><a class="capture-button evidence-thumb" data-image="../assets/images/onlyplanes-tracker.webp" data-caption="Tracker in the React Native app on iOS · July 22, 2026. Historical capture." aria-label="Enlarge: Archived React Native tracker on iOS" href="../assets/images/onlyplanes-tracker.webp"><img src="../assets/images/onlyplanes-tracker.webp" alt="Archived React Native tracker on iOS" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a><a class="capture-button evidence-thumb" data-image="../assets/images/onlyplanes-detail.webp" data-caption="Flight details in the React Native app on iOS · July 22, 2026. Historical capture." aria-label="Enlarge: Archived React Native flight details on iOS" href="../assets/images/onlyplanes-detail.webp"><img src="../assets/images/onlyplanes-detail.webp" alt="Archived React Native flight details on iOS" width="1206" height="2622" loading="lazy"><span class="zoom-label" aria-hidden="true">View capture <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></span></a>
 </div>
+<ul class="evidence-facts">
+<li><span class="mono">SWIFT</span>426 Swift tests for the native client passed in a local run on December 3, 2026, covering protocol, persistence, and concurrency logic.</li>
+<li><span class="mono">SERVER</span>2,700+ Jest tests. In local load tests, the server held 500 concurrent WebSocket clients with zero errors and served /api/flights at 23.8 ms p95.</li>
+</ul>
 <aside class="evidence-note">
 <h3>Scope of this evidence</h3>
-<p>These are historical captures, not a live flight feed. Current backend availability and release status are not asserted here.</p>
+<p>The captures are historical and show the React Native app, not a live flight feed and not the native client. The native rebuild is in progress: there is no signed build, TestFlight, or App Store submission, and the Swift tests ran on a Mac, not on a device. Current backend availability is not asserted here.</p>
 </aside>
 </div>
 </section>
@@ -152,7 +183,7 @@
 </section><a class="next-project" href="litter-lifters.html">
 <div><span class="eyebrow">NEXT PROJECT / 03</span>
 <h2>Litter Lifters</h2>
-<p>One report. Every view agrees.</p>
+<p>One map. Every screen.</p>
 </div><span class="action-icon icon-right" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></a>
 <div class="case-contact">
 <p>Want to talk about the work?</p><a class="text-link" href="mailto:haitiandzhu@gmail.com">Get in touch <span class="action-icon icon-external" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span></a>
