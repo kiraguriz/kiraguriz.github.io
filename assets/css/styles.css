@@ -508,6 +508,15 @@ main:focus {
   object-fit:cover;
   border-radius:12.2%/5.44%;
 }
+/* A stage too narrow to seat the phone beside the demo link: the phone stops above the link. */
+.project-grid .workout-stage {
+  container-type:inline-size;
+}
+@container (max-width:483px) {
+  .workout-device {
+    height:220px;
+  }
+}
 .workout-stage .stage-note {
   right:auto;
   bottom:18px;
@@ -1715,9 +1724,6 @@ body:has(dialog[open]) {
   }
   .bird-stage .stage-note {
     font-size:9px;
-  }
-  .workout-device {
-    height:265px;
   }
   .workout-stage .stage-note {
     display:block;
