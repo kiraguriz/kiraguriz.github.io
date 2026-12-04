@@ -20,6 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify site contract
+        run: |
+          cmp AGENTS.md CLAUDE.md
+          printf '\n' | cmp - .nojekyll
+          python3 .github/scripts/check_case_studies.py
+          python3 .github/scripts/test_static_pages.py
+
       - name: Link & asset check
         uses: lycheeverse/lychee-action@v2
         with:
