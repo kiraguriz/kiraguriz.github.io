@@ -26,3 +26,5 @@ Goal: maintain a fast, accessible, evidence-backed static portfolio without intr
 Serve locally with `python3 -m http.server 8000`. Inspect every changed page in a real browser at relevant mobile/tablet/desktop widths and test changed links/navigation. Run HTML, Lighthouse, or social-card validation only when the changed concern requires it.
 
 Done means changed pages render and navigate correctly, metadata/indexes agree, and all claims/assets are intentional. Do not commit, push, or publish unless explicitly requested.
+
+When a commit is requested, commit directly to `main` and push; do not open a branch or pull request unless the owner asks for one. `main` is the published branch, so the push publishes: finish local verification first, then confirm the `verify` workflow and the Pages deployment succeeded for the pushed commit.
