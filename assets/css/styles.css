@@ -469,16 +469,44 @@ main:focus {
 .workout-stage {
   background:#e9e5dd;
 }
-.workout-preview {
+.workout-device {
   position:absolute;
   left:50%;
   top:57px;
   transform:translateX(-50%);
   height:268px;
-  width:auto;
-  border-radius:14px;
-  border:4px solid #242527;
-  box-shadow:0 10px 30px #292a251a;
+  aspect-ratio:100/215;
+  isolation:isolate;
+  background:#09090b;
+  border-radius:15%/6.98%;
+  box-shadow:0 0 0 1.5px #b4b7bd,0 10px 30px #292a251a;
+}
+.workout-device::before,.workout-device::after {
+  content:"";
+  position:absolute;
+}
+.workout-device::before {
+  --edge:linear-gradient(#b4b7bd,#b4b7bd);
+  z-index:-1;
+  inset:0 -2.2%;
+  background:var(--edge) right 0 top 27%/2.1% 6% no-repeat,var(--edge) right 0 top 43%/2.1% 12% no-repeat;
+}
+.workout-device::after {
+  top:2.83%;
+  left:47.5%;
+  width:5%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#060607;
+}
+.workout-preview {
+  display:block;
+  width:92.6%;
+  height:auto;
+  margin:3.7%;
+  aspect-ratio:430/964;
+  object-fit:cover;
+  border-radius:12.2%/5.44%;
 }
 .workout-stage .stage-note {
   right:auto;
@@ -1688,7 +1716,7 @@ body:has(dialog[open]) {
   .bird-stage .stage-note {
     font-size:9px;
   }
-  .workout-preview {
+  .workout-device {
     height:265px;
   }
   .workout-stage .stage-note {
@@ -2443,6 +2471,43 @@ a:hover .action-icon,a:focus-visible .action-icon {
     left:calc(var(--u)*1.6);
     right:calc(var(--u)*1.6);
   }
+}
+/* Phone frames drawn around the paired 402 × 874 captures. Every size is a percentage of the button's own box. */
+.capture-pair .capture-button {
+  --edge:linear-gradient(#b4b7bd,#b4b7bd);
+  isolation:isolate;
+  overflow:visible;
+  background:#09090b;
+  border-radius:17.6%/8.44%;
+  box-shadow:0 0 0 1.5px #b4b7bd,0 12px 20px #18162118;
+}
+.capture-pair .capture-button img {
+  display:block;
+  width:92.4%;
+  margin:3.8%;
+  border-radius:14.94%/6.87%;
+}
+.capture-pair .capture-button::before,.capture-pair .capture-button::after {
+  content:"";
+  position:absolute;
+}
+.capture-pair .capture-button::before {
+  z-index:-1;
+  inset:0 -2%;
+  background:var(--edge) left 0 top 19%/1.95% 3.2% no-repeat,var(--edge) left 0 top 26.5%/1.95% 6% no-repeat,var(--edge) left 0 top 35%/1.95% 6% no-repeat,var(--edge) right 0 top 30%/1.95% 9.5% no-repeat;
+}
+.capture-pair .capture-button::after {
+  top:3.3%;
+  left:35.3%;
+  width:29.4%;
+  height:4.2%;
+  border-radius:999px;
+  background:#060607;
+}
+.capture-pair .zoom-label {
+  bottom:6%;
+  left:9%;
+  right:9%;
 }
 .evidence-links {
   flex-wrap:wrap;
