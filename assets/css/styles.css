@@ -2386,6 +2386,7 @@ a:hover .action-icon,a:focus-visible .action-icon {
 }
 .evidence-links {
   flex-wrap:wrap;
+  align-items:flex-start;
 }
 .evidence-links .evidence-thumb {
   width:110px;
